@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GreenUp maquette accueil</title>
+<meta name="claude:search" content="Maquette cliquable du site GreenUp : une page d'accueil qui présente des défis écologiques du quotidien, et un écran séparé pour relever un défi avec chrono, pause, bouton Terminer et lien Abandonner. Un écran de fin affiche le temps et les points gagnés. Style affiche verte et blanche, avec une plante dessinée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#1a1a1a,#eef4ef);--soft:light-dark(#55605a,#a9b8ae);
+--deep:#14452f;--leaf:light-dark(#e4f2e7,#18291f);--line:light-dark(#d5e3d8,#2a3d31);
+--lime:#c6f36b;--red:#E63946}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 22px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.go{background:var(--lime);color:#10301f;font-size:17px}
+.go:hover{filter:brightness(.95)}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.link{background:none;padding:0 6px;color:var(--soft);text-decoration:underline;font-weight:500;border-radius:6px}
+.note{font-size:13px;color:var(--soft)}
+
+/* en-tête */
+header{background:var(--deep);color:#fff;padding:14px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:700 24px Outfit,sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.logo span{color:var(--lime)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#d6eadb;text-decoration:none;font-weight:500}
+.score{background:#ffffff1a;border-radius:999px;padding:6px 14px;font-weight:600}
+.score b{color:var(--lime)}
+
+/* héros */
+.hero{background:var(--deep);color:#fff;padding-top:8px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:#d6eadb;max-width:52ch;font-size:17px}
+.today{background:#ffffff12;border:1px solid #ffffff2b;border-radius:22px;padding:22px;margin-top:22px}
+.today small{color:var(--lime);font-weight:600}
+.today h2{font-size:28px;margin:6px 0 8px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:#ffffff1f;border-radius:999px;padding:3px 12px;font-size:14px}
+.hero svg{width:100%;height:auto;max-height:420px}
+
+/* liste */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.how div{background:var(--leaf);border-radius:18px;padding:18px}
+.how b{display:block;font:600 19px Outfit,sans-serif;margin-bottom:4px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:clamp(28px,3.4vw,38px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:var(--leaf);color:var(--ink);min-height:40px;padding:0 16px;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card h3{font-size:21px}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.card .row span{background:var(--leaf);color:var(--ink);border-radius:999px;padding:2px 10px}
+.card .pts{color:var(--red);font-weight:700}
+.card button{margin-top:auto;align-self:flex-start;background:var(--deep);color:#fff}
+.card.done{background:var(--leaf)}
+.card.done button{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+:root[data-theme=dark] .card.done button{color:var(--lime);border-color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card.done button{color:var(--lime);border-color:var(--lime)}}
+.badge{font-weight:600;color:var(--deep);font-size:14px}
+:root[data-theme=dark] .badge{color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .badge{color:var(--lime)}}
+footer{background:var(--deep);color:#d6eadb;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* écran défi */
+.screen{position:fixed;inset:0;background:var(--deep);color:#fff;overflow:auto;display:none;z-index:10}
+.screen.on{display:block}
+.screen .wrap{max-width:640px;padding:20px max(5vw,16px) 40px}
+.back{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+.screen h2{font-size:clamp(30px,5vw,44px);margin:6px 0 14px}
+.clock{font:700 clamp(56px,14vw,96px) Outfit,sans-serif;letter-spacing:1px;text-align:center;margin:18px 0 4px;font-variant-numeric:tabular-nums}
+.clock.paused{opacity:.45}
+.state{text-align:center;color:#d6eadb;min-height:1.5em}
+ol.steps{padding:0;margin:22px 0;list-style:none;display:grid;gap:10px}
+ol.steps li{display:flex;gap:12px;align-items:center;background:#ffffff12;border-radius:14px;padding:12px 14px}
+ol.steps input{width:24px;height:24px;accent-color:var(--lime);flex:none}
+ol.steps label{cursor:pointer}
+.actions{display:grid;gap:12px;justify-items:center;margin-top:10px}
+.actions .go{width:100%;min-height:56px;font-size:19px}
+.actions .ghost{min-width:160px}
+.confirm{background:#ffffff14;border-radius:16px;padding:16px;text-align:center;display:none}
+.confirm.on{display:block}
+.confirm .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.confirm .stop{background:var(--red);color:#fff}
+.screen .link{color:#d6eadb}
+.end{text-align:center;padding-top:6vh}
+.end .big{font:700 clamp(60px,14vw,100px) Outfit,sans-serif;color:var(--lime)}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:240px;order:-1}.how{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:no-preference){.sway{transform-origin:200px 330px;animation:sway 5s ease-in-out infinite}@keyframes sway{50%{transform:rotate(2deg)}}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#">Green<span>Up</span></a>
+  <nav><a href="#defis">Défis</a><a href="#comment">Comment ça marche</a></nav>
+  <div class="score">Mon score : <b id="score">0</b> pts</div>
+</div></header>
+
+<main id="home">
+  <section class="band hero"><div class="wrap">
+    <div>
+      <h1>Un petit geste par jour pour la planète</h1>
+      <p>Choisis un défi, relève-le chez toi, gagne des points. Chaque défi prend moins de 20 minutes.</p>
+      <div class="today" id="today"></div>
+    </div>
+    <svg viewBox="0 0 400 420" role="img" aria-label="Une jeune plante qui pousse dans un pot, sous le soleil">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b7a52"/><stop offset="1" stop-color="#1b5a3b"/></linearGradient>
+        <linearGradient id="pot" x1="0" x2="1"><stop offset="0" stop-color="#e8794a"/><stop offset="1" stop-color="#c4552a"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="205" r="190" fill="url(#sky)"/>
+      <circle cx="300" cy="105" r="42" fill="#c6f36b"/>
+      <circle cx="300" cy="105" r="58" fill="#c6f36b" opacity=".18"/>
+      <ellipse cx="200" cy="385" rx="120" ry="16" fill="#0d3322" opacity=".55"/>
+      <g class="sway">
+        <path d="M200 330 C198 260 205 210 200 150" stroke="#9fd65a" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M200 240 C150 235 115 205 105 160 C155 160 190 190 200 240Z" fill="#8fd14f"/>
+        <path d="M200 240 C170 225 140 200 105 160" stroke="#5aa336" stroke-width="3" fill="none"/>
+        <path d="M201 200 C250 195 285 165 295 120 C245 122 210 150 201 200Z" fill="#a6e063"/>
+        <path d="M201 200 C235 182 265 155 295 120" stroke="#6bb53e" stroke-width="3" fill="none"/>
+        <path d="M200 155 C185 130 188 100 205 80 C218 105 215 135 200 155Z" fill="#c6f36b"/>
+      </g>
+      <path d="M128 318 H272 L256 392 H144Z" fill="url(#pot)"/>
+      <path d="M200 318 H272 L256 392 H200Z" fill="#a8441f" opacity=".35"/>
+      <rect x="118" y="304" width="164" height="26" rx="8" fill="#f08a5b"/>
+      <rect x="118" y="304" width="164" height="7" rx="4" fill="#ffb08a"/>
+    </svg>
+  </div></section>
+
+  <section class="band" id="comment"><div class="wrap">
+    <div class="how">
+      <div><b>Choisis</b>Un défi qui te parle, selon le temps que tu as.</div>
+      <div><b>Relève-le</b>Un écran dédié te guide, avec un chrono que tu peux mettre en pause.</div>
+      <div><b>Gagne des points</b>Appuie sur « J'ai terminé » et vois ton score grimper.</div>
+    </div>
+    <div class="head" id="defis">
+      <h2>Tous les défis</h2>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="list"></div>
+    <p class="note">Défis d'exemple, à remplacer par les vôtres.</p>
+  </div></section>
+
+  <footer class="band"><div class="wrap"><span>GreenUp, projet web écologique</span><span>Maquette de travail</span></div></footer>
+</main>
+
+<section class="screen" id="play" aria-live="polite"><div class="wrap">
+  <div class="back"><span class="logo">Green<span>Up</span></span><span class="chip" id="pPts"></span></div>
+  <small class="chip" id="pCat"></small>
+  <h2 id="pTitle"></h2>
+  <div class="clock" id="clock">0:00</div>
+  <div class="state" id="state">Chrono en cours</div>
+  <ol class="steps" id="steps"></ol>
+  <div class="actions" id="actions">
+    <button class="go" id="finish">J'ai terminé</button>
+    <button class="ghost" id="pause">Pause</button>
+    <button class="link" id="quit">Abandonner le défi</button>
+  </div>
+  <div class="confirm" id="confirm">
+    Abandonner ? Ton chrono s'arrête et tu ne gagnes pas de points.
+    <div class="btns"><button class="stop" id="quitYes">Oui, abandonner</button><button class="ghost" id="quitNo">Continuer le défi</button></div>
+  </div>
+</div></section>
+
+<section class="screen" id="end"><div class="wrap end">
+  <p>Défi relevé !</p>
+  <h2 id="eTitle"></h2>
+  <div class="big" id="ePts"></div>
+  <p id="eTime"></p>
+  <div class="actions"><button class="go" id="home2">Voir les autres défis</button></div>
+</div></section>
+
+<script>
+{
+const DEFIS=[
+ {id:"veille",titre:"Chasser les appareils en veille",cat:"Énergie",min:5,pts:10,etapes:["Fais le tour de ta pièce principale","Débranche ou éteins chaque appareil en veille","Note celui que tu avais oublié"]},
+ {id:"tri",titre:"Vérifier le tri de ta poubelle",cat:"Déchets",min:10,pts:15,etapes:["Ouvre ta poubelle tout-venant","Sors ce qui va au PMC ou au papier","Range-les dans le bon sac"]},
+ {id:"gourde",titre:"Préparer une gourde pour demain",cat:"Déchets",min:2,pts:5,etapes:["Lave ta gourde","Remplis-la d'eau du robinet","Pose-la près de ton sac"]},
+ {id:"douche",titre:"Prendre une douche de 5 minutes",cat:"Eau",min:5,pts:10,etapes:["Lance le chrono en entrant sous la douche","Coupe l'eau pendant que tu te savonnes","Termine avant 5 minutes"]},
+ {id:"lumiere",titre:"Éteindre les pièces vides",cat:"Énergie",min:3,pts:5,etapes:["Fais le tour du logement","Éteins chaque lumière inutile"]},
+ {id:"reparer",titre:"Réparer un objet au lieu de le jeter",cat:"Consommation",min:20,pts:25,etapes:["Choisis un objet abîmé (bouton, couture, vis)","Répare-le","Remets-le en service"]}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{s=Math.floor(s);const m=Math.floor(s/60);return m+":"+String(s%60).padStart(2,"0")};
+const human=s=>{s=Math.round(s);const m=Math.floor(s/60),r=s%60;return (m?m+" min ":"")+r+" s"};
+let S={view:"home",cur:null,acc:0,since:null,done:{},cat:"Tous",checks:[]};
+try{const d=JSON.parse(localStorage.getItem("greenup")||"{}");if(d.done)S.done=d.done}catch(e){}
+const save=()=>{try{localStorage.setItem("greenup",JSON.stringify({done:S.done}))}catch(e){}};
+const elapsed=()=>S.acc+(S.since?(Date.now()-S.since)/1000:0);
+const score=()=>Object.keys(S.done).reduce((t,id)=>t+(DEFIS.find(d=>d.id===id)?.pts||0),0);
+const byId=id=>DEFIS.find(d=>d.id===id);
+
+function renderHome(){
+  $("score").textContent=score();
+  const day=DEFIS[new Date().getDate()%DEFIS.length];
+  $("today").innerHTML=`<small>Défi du jour</small><h2>${esc(day.titre)}</h2>
+   <div class="meta"><span class="chip">${esc(day.cat)}</span><span class="chip">${day.min} min</span><span class="chip">+${day.pts} pts</span></div>
+   <button class="go" data-start="${day.id}">${S.done[day.id]?"Le refaire":"Relever ce défi"}</button>`;
+  const cats=["Tous",...new Set(DEFIS.map(d=>d.cat))];
+  $("filters").innerHTML=cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===S.cat}">${esc(c)}</button>`).join("");
+  $("list").innerHTML=DEFIS.filter(d=>S.cat==="Tous"||d.cat===S.cat).map(d=>{
+    const t=S.done[d.id];
+    return `<article class="card${t?" done":""}">
+      <div class="row"><span>${esc(d.cat)}</span><span>${d.min} min</span><b class="pts">+${d.pts} pts</b></div>
+      <h3>${esc(d.titre)}</h3>
+      ${t?`<div class="badge">Relevé en ${human(t)}</div>`:""}
+      <button data-start="${d.id}">${t?"Le refaire":"Relever"}</button></article>`}).join("");
+}
+function renderPlay(){
+  const d=byId(S.cur);if(!d)return;
+  $("pTitle").textContent=d.titre;$("pCat").textContent=d.cat+" · environ "+d.min+" min";$("pPts").textContent="+"+d.pts+" pts";
+  $("steps").innerHTML=d.etapes.map((e,i)=>`<li><input type="checkbox" id="st${i}" ${S.checks[i]?"checked":""}><label for="st${i}">${esc(e)}</label></li>`).join("");
+  tick();
+}
+function tick(){
+  $("clock").textContent=fmt(elapsed());
+  const p=!S.since;$("clock").classList.toggle("paused",p);
+  $("state").textContent=p?"En pause":"Chrono en cours";
+  $("pause").textContent=p?"Reprendre":"Pause";
+}
+function show(v){
+  S.view=v;
+  $("play").classList.toggle("on",v==="play");$("end").classList.toggle("on",v==="end");
+  $("confirm").classList.remove("on");$("actions").style.display="";
+  if(v==="home")renderHome();if(v==="play")renderPlay();
+  if(v==="end"){const d=byId(S.cur);$("eTitle").textContent=d.titre;$("ePts").textContent="+"+d.pts+" pts";$("eTime").textContent="Relevé en "+human(S.done[d.id])+". Ton score : "+score()+" pts."}
+  snap();
+}
+function start(id){S.cur=id;S.acc=0;S.since=Date.now();S.checks=[];show("play");$("finish").focus()}
+
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-start]");if(s)return start(s.dataset.start);
+  const c=e.target.closest("[data-cat]");if(c){S.cat=c.dataset.cat;renderHome();snap()}
+});
+$("steps").addEventListener("change",e=>{S.checks[+e.target.id.slice(2)]=e.target.checked;snap()});
+$("pause").onclick=()=>{if(S.since){S.acc=elapsed();S.since=null}else S.since=Date.now();tick();snap()};
+$("finish").onclick=()=>{S.done[S.cur]=elapsed();S.since=null;save();show("end")};
+$("quit").onclick=()=>{$("confirm").classList.add("on");$("actions").style.display="none";$("quitNo").focus()};
+$("quitNo").onclick=()=>{$("confirm").classList.remove("on");$("actions").style.display=""};
+$("quitYes").onclick=()=>{S.since=null;S.cur=null;show("home")};
+$("home2").onclick=()=>{S.cur=null;show("home")};
+setInterval(()=>{if(S.view==="play")tick()},250);
+
+function snap(){window.claude?.hot?.snapshot?.(()=>S)}
+const boot=d=>{if(d&&d.view){S={...S,...d,done:{...S.done,...d.done}}}show(S.view)};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
